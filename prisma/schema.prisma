@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== Users ==================== 
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  name          String
+  role          String    @default("admin")
+  loginAttempts Int       @default(0)
+  lockUntil     DateTime?
+  lastLogin     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  token     String   @unique
+  ip        String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// ==================== Webhook Events ====================
+model WebhookEvent {
+  id        String   @id @default(uuid())
+  provider  String   // e.g., 'facebook'
+  eventType String?
+  payload   Json     // The actual webhook payload
+  processed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Platform {
+  id           String    @id @default(uuid())
+  name         String    @unique
+  displayName  String
+  isConnected  Boolean   @default(false)
+  accessToken  String?
+  refreshToken String?
+  apiKey       String?
+  apiSecret    String?
+  supplierId   String?
+  metadata     Json?
+  tokenExpiry  DateTime?
+  lastSync     DateTime?
+  syncStatus   String    @default("idle") // idle, syncing, error
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Message {
+  id           String   @id @default(uuid())
+  platform     String   // WHATSAPP, INSTAGRAM, MESSENGER, TIKTOK
+  customerName String
+  lastMessage  String
+  time         String
+  unread       Int      @default(0)
+  aiReplied    Boolean  @default(false)
+  needsHuman   Boolean  @default(false)
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

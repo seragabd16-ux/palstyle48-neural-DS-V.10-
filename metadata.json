@@ -1,0 +1,9 @@
+{
+  "name": "Palstyle48 Neural Engine",
+  "description": "The AI-Powered dark luxury OS for global trade domination.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

@@ -1,0 +1,48 @@
+
+/* 
+  ANTIGRAVITY OS // GLOBAL OVERRIDES
+  Force-injects the Dark Luxury aesthetic into the Dawn Theme wrapper.
+*/
+
+:root {
+  /* Force Base Colors to Pitch Black */
+  --color-base-text: 255, 255, 255 !important;
+  --color-base-background-1: 0, 0, 0 !important;
+  --color-base-background-2: 10, 10, 10 !important;
+  
+  /* Brand Accents */
+  --color-base-accent-1: 220, 38, 38 !important; /* Brand Red */
+  --color-base-accent-2: 61, 90, 69 !important; /* Brand Olive */
+  
+  /* Typography Overrides */
+  --font-body-family: 'Inter', sans-serif !important;
+  --font-heading-family: 'Inter', sans-serif !important;
+}
+
+/* Remove Dawn's default spacing/margins to allow full-screen immersive experience */
+body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* Cinematic Grain Overlay Global */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+}
+
+/* Hide Shopify's default header/footer if the React App handles navigation */
+/* Uncomment below if you want to completely hide Dawn's header */
+/* 
+.header-wrapper, .footer {
+  display: none !important;
+} 
+*/
